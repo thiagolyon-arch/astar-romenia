@@ -131,3 +131,38 @@ print("===== FIM DAS CONSULTAS =====")
 # 5. A função mostrar_g_h_f apresenta os valores de
 # g(n), h(n) e f(n), demonstrando a relação entre
 # o custo percorrido e a estimativa restante.
+
+# ==========================================================
+# DESAFIOS DA FASE 2
+# ==========================================================
+
+# DESAFIO 1: CAMINHO ALTERNATIVO
+
+print('\n===== DESAFIO 1: CAMINHO ALTERNATIVO =====')
+
+rota_desafio = [
+    'Arad', 'Timisoara', 'Lugoj', 'Mehadia',
+    'Drobeta', 'Craiova', 'Pitesti', 'Bucharest'
+]
+
+print('Rota:', ' -> '.join(rota_desafio))
+print('Custo total:', custo_do_caminho(rota_desafio), 'km')
+
+
+# DESAFIO 2: VALORES G, H E F
+
+print('\n===== DESAFIO 2: VALORES G, H E F =====')
+
+mostrar_g_h_f(rota_desafio)
+
+for i, cidade in enumerate(rota_desafio):
+    g = custo_do_caminho(rota_desafio[:i + 1])
+    h = heuristica_bucareste[cidade]
+    f = g + h
+
+    if f > 418:
+        print(
+            f'Primeira cidade com f(n) > 418: '
+            f'{cidade} (g={g}, h={h}, f={f})'
+        )
+        break

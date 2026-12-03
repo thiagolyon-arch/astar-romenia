@@ -20,31 +20,34 @@ def mostrar_fronteira(fronteira):
 
 # 3. FUNCAO PARA EXPANDIR UM NO
 def expandir(no, explorados, fronteira):
-    """Gera filhos sem repetir cidades exploradas ou pendentes."""
+    """Gera filhos e atualiza caminhos quando encontra custo menor."""
 
     f_atual, g_atual, cidade_atual, caminho = no
-
     filhos = []
 
     for vizinho, custo_estrada in mapa_romenia[cidade_atual]:
 
-        # Evita cidades que ja foram exploradas.
         if vizinho in explorados:
-            continue
-
-        # Evita adicionar uma cidade que ja esta na fronteira.
-        if vizinho in [item[2] for item in fronteira]:
             continue
 
         novo_g = g_atual + custo_estrada
         novo_f = novo_g + heuristica_bucareste[vizinho]
-
-        # Cria um novo caminho sem alterar o anterior.
         novo_caminho = caminho + [vizinho]
 
-        filhos.append(
-            (novo_f, novo_g, vizinho, novo_caminho)
-        )
+        # Remove da fronteira um caminho anterior mais caro.
+        fronteira[:] = [
+            item for item in fronteira
+            if item[2] != vizinho or item[1] <= novo_g
+        ]
+
+        # Adiciona somente se o novo caminho for melhor.
+        if not any(
+            item[2] == vizinho and item[1] <= novo_g
+            for item in fronteira
+        ):
+            filhos.append(
+                (novo_f, novo_g, vizinho, novo_caminho)
+            )
 
     return filhos
 
@@ -103,14 +106,7 @@ for rodada in range(1, 7):
     no = fronteira_desafio.pop(0)
     cidade = no[2]
 
-    # Condicao de parada: destino encontrado.
-    if cidade == 'Bucharest':
-        print(
-            f'Rodada {rodada}: Bucharest encontrado!'
-        )
-        print('Custo total:', no[1], 'km')
-        print('Caminho:', ' -> '.join(no[3]))
-        break
+
 
     explorados_desafio.add(cidade)
 

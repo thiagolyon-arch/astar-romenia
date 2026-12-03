@@ -42,3 +42,22 @@ print('Para cada vizinho de Arad: custo da estrada e h(vizinho)')
 for vizinho, custo in mapa_romenia['Arad']:
     h = heuristica_bucareste[vizinho]
     print(f' {vizinho:<10} estrada = {custo:>3} km    h = {h:>3} km')
+
+print('\n===== DESAFIO 2: HEURISTICA MENOR QUE 200 KM =====')
+
+for cidade, h in heuristica_bucareste.items():
+    if h < 200:
+        print(f'{cidade}: {h} km')
+
+print('\n===== DESAFIO 3: ESTRADA MAIS LONGA =====')
+
+maior_custo = 0
+estrada_mais_longa = None
+
+for cidade, estradas in mapa_romenia.items():
+    for vizinho, custo in estradas:
+        if custo > maior_custo:
+            maior_custo = custo
+            estrada_mais_longa = (cidade, vizinho)
+
+print(f'{estrada_mais_longa[0]} -> {estrada_mais_longa[1]}: {maior_custo} km')
