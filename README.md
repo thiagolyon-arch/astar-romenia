@@ -1,19 +1,26 @@
-# 🇷🇴 A* Romania — Busca pelo Melhor Caminho
-
 <p align="center">
-  **Implementação do algoritmo A* aplicada ao problema clássico do mapa da Romênia.**
+  <img src="A_%20Romania_%20Rota%20de%20Menor%20Custo.png" alt="Mapa da Romênia — Rota de Menor Custo" width="100%">
 </p>
 
-<p align="center">
-  ![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white)
-  ![Algorithm](https://img.shields.io/badge/Algoritmo-A*-orange)
-  ![Status](https://img.shields.io/badge/Status-Concluído-success)
-  ![Fatec](https://img.shields.io/badge/Instituição-Fatec%20Araraquara-red)
-</p>
+# A* Romania — Busca pelo Melhor Caminho
+
+
+### Implementação do algoritmo A\* aplicada ao problema clássico do mapa da Romênia.
+
+
+
+
+
+
+**Aluno:** Thiago Luis Sabino Leão
+**Instituição:** Fatec Araraquara
+**Disciplina:** Engenharia de Software
+**Ano:** 2026
 
 ---
 
 ## 🎯 Sobre o projeto
+
 
 Este projeto implementa o algoritmo de busca **A* (A-Star)** para encontrar o caminho de menor custo entre cidades do mapa da Romênia, utilizando Arad como origem e Bucareste como destino.
 
