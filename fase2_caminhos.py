@@ -112,3 +112,22 @@ print("Custo Arad-Sibiu:",
 print("F = G + H:", 317 + 100)
 
 print("===== FIM DAS CONSULTAS =====")
+# ==========================================================
+# DOCUMENTAÇÃO DOS PRINCIPAIS ASPECTOS DA FASE 2
+# ==========================================================
+
+# 1. O mapa da Romênia é importado de um arquivo externo,
+# permitindo reutilizar os dados sem duplicar informações.
+
+# 2. A função custo_da_estrada identifica a distância
+# entre duas cidades que possuem ligação direta.
+
+# 3. A função custo_do_caminho soma os custos individuais
+# das estradas para determinar a distância total percorrida.
+
+# 4. A heurística h(n) representa a distância estimada
+# da cidade atual até o destino final: Bucareste.
+
+# 5. A função mostrar_g_h_f apresenta os valores de
+# g(n), h(n) e f(n), demonstrando a relação entre
+# o custo percorrido e a estimativa restante.
