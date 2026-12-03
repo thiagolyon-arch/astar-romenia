@@ -1,39 +1,157 @@
-# astar-romenia
+# 🇷🇴 A* Romania — Busca pelo Melhor Caminho
 
-Busca A* de Arad a Bucareste (Russell & Norvig, cap. 3),
-feita em 6 fases na disciplina Engenharia de Software.
+<p align="center">
+  **Implementação do algoritmo A* aplicada ao problema clássico do mapa da Romênia.**
+</p>
 
-Aluno(a): Thiago Luis Sabino Leão
+<p align="center">
+  ![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white)
+  ![Algorithm](https://img.shields.io/badge/Algoritmo-A*-orange)
+  ![Status](https://img.shields.io/badge/Status-Concluído-success)
+  ![Fatec](https://img.shields.io/badge/Instituição-Fatec%20Araraquara-red)
+</p>
 
-## Por que o algoritmo A* encontra o caminho de menor custo?
+---
 
-O algoritmo A* tem como objetivo encontrar o caminho de menor custo entre uma cidade de origem e uma cidade de destino.
+## 🎯 Sobre o projeto
 
-Para isso, utiliza a fórmula:
+Este projeto implementa o algoritmo de busca **A* (A-Star)** para encontrar o caminho de menor custo entre cidades do mapa da Romênia, utilizando Arad como origem e Bucareste como destino.
 
-*f(n) = g(n) + h(n)*
+Desenvolvido em Python como atividade prática da disciplina de **Engenharia de Software**, o trabalho foi organizado em seis fases progressivas, desde a exploração dos dados do mapa até a implementação completa do algoritmo.
 
-Onde:
+**Aluno:** Thiago Luis Sabino Leão  
+**Instituição:** Fatec Araraquara  
+**Disciplina:** Engenharia de Software  
+**Referência:** Russell & Norvig — Inteligência Artificial, capítulo 3.
 
-- *g(n):* representa o custo real do caminho percorrido desde a origem até a cidade atual.
-- *h(n):* representa a estimativa da distância restante até o destino.
-- *f(n):* representa o custo total estimado, resultado da soma de g(n) + h(n).
+## 🏆 Resultado principal
 
-A cada etapa da busca, o algoritmo analisa as opções disponíveis na fronteira e seleciona o nó que apresenta o menor valor de f(n).
+<blockquote>
+  **Melhor caminho encontrado**
 
-A heurística utilizada é admissível, pois nunca superestima o custo real restante até o destino. Essa característica permite que o A* encontre uma solução de menor custo.
+  Arad → Sibiu → Rimnicu Vilcea → Pitesti → Bucharest
 
-### Exemplo prático: Arad até Bucareste
+  **418 km** — 4 estradas — 6 iterações
+</blockquote>
 
-Foram comparados dois caminhos:
+O resultado corresponde ao caminho de menor custo apresentado no exemplo clássico do problema da Romênia.
+
+### Visualização do percurso
+
+```text
+       Arad
+         |
+       Sibiu
+         |
+  Rimnicu Vilcea
+         |
+      Pitesti
+         |
+    Bucharest
+```
+
+## 🧠 Como funciona o algoritmo A*?
+
+O algoritmo A* busca o caminho de menor custo combinando o custo já percorrido com uma estimativa do custo restante até o destino.
+
+Sua função de avaliação é:
+
+**f(n) = g(n) + h(n)**
+
+| Elemento | Significado |
+|---|---|
+| **g(n)** | Custo real acumulado desde a origem |
+| **h(n)** | Estimativa do custo restante até o destino |
+| **f(n)** | Custo total estimado do caminho |
+
+A cada iteração, o algoritmo seleciona da fronteira o nó com menor valor de **f(n)**, expandindo suas cidades vizinhas.
+
+A heurística utilizada é admissível, pois não superestima o custo real restante até o destino. Isso permite encontrar uma solução ótima nas condições do problema.
+
+## 📊 Comparação de caminhos
+
+Durante a busca de Arad até Bucareste, duas alternativas ilustram a importância da avaliação dos custos:
 
 | Caminho | Distância |
 |---|---:|
-| Caminho por Fagaras | 450 km |
-| Caminho por Pitesti | 418 km |
+| Arad → Sibiu → Fagaras → Bucharest | 450 km |
+| Arad → Sibiu → Rimnicu Vilcea → Pitesti → Bucharest | **418 km** |
 
-*Resultado:* o caminho por Pitesti apresenta o menor custo, totalizando 418 km.
+O segundo caminho apresenta o menor custo total.
 
-### Conclusão
+## ⚙️ Como executar
 
-O A* encontra o caminho de menor custo porque considera tanto a distância já percorrida quanto a estimativa da distância que ainda falta. Assim, consegue avaliar as alternativas e priorizar os caminhos mais promissores até alcançar o destino.
+### Pré-requisitos
+
+- Python instalado.
+- Git (opcional, para clonar o repositório).
+
+### 1. Clonar o repositório
+
+```bash
+git clone https://github.com/thiagolyon-arch/astar-romenia.git
+```
+
+### 2. Entrar na pasta
+
+```bash
+cd astar-romenia
+```
+
+### 3. Executar o programa principal
+
+No Windows:
+
+```bash
+py a_estrela.py
+```
+
+Em ambientes com o comando `python` configurado:
+
+```bash
+python a_estrela.py
+```
+
+## 📂 Estrutura do projeto
+
+O desenvolvimento foi dividido em fases, permitindo acompanhar a evolução da implementação.
+
+| Arquivo | Fase | Conteúdo |
+|---|---|---|
+| `README.md` | 0 | Documentação do projeto |
+| `.gitignore` | 0 | Arquivos ignorados pelo Git |
+| `mapa.py` | 1 | Dados do mapa e heurística |
+| `fase1_explorar.py` | 1 | Exploração dos dados |
+| `fase2_caminhos.py` | 2 | Custos dos caminhos e valores g, h e f |
+| `fase3_fronteira.py` | 3 | Nós de busca e organização da fronteira |
+| `fase4_expandir.py` | 4 | Expansão de nós e cidades exploradas |
+| `fase5_busca.py` | 5 | Busca A* utilizando laço while |
+| `a_estrela.py` | 6 | Implementação completa do algoritmo A* |
+
+## 🔬 Testes e desafios implementados
+
+Além da busca principal, o programa contempla:
+
+- Rastreamento das iterações e expansão dos nós.
+- Exibição dos elementos da fronteira por meio da função `resumo_fronteira()`.
+- Opção `mostrar=False` para executar buscas sem exibir o rastreamento.
+- Testes com diferentes cidades de origem.
+- Comparação com uma heurística de valor zero (`h_zero`).
+
+### Teste com heurística zero
+
+Ao substituir a heurística por valores iguais a zero, o algoritmo continua encontrando o caminho de 418 km, mas realiza **14 iterações**, demonstrando a importância da informação heurística para orientar a busca.
+
+## 📚 Referências
+
+RUSSELL, Stuart; NORVIG, Peter. *Inteligência Artificial: uma abordagem moderna*. Capítulo 3 — Resolução de problemas por busca.
+
+Atividade prática: Algoritmo A* — Mapa da Romênia. Disciplina de Engenharia de Software, Fatec Araraquara.
+
+---
+
+<p align="center">
+  **Projeto acadêmico desenvolvido em Python**
+  
+  Fatec Araraquara · 2026
+</p>
