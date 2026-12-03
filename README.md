@@ -135,6 +135,16 @@ O desenvolvimento foi dividido em fases, permitindo acompanhar a evolução da i
 | `fase5_busca.py` | 5 | Busca A* utilizando laço while |
 | `a_estrela.py` | 6 | Implementação completa do algoritmo A* |
 
+## 📐 Documentação e diagramas
+
+Para complementar a compreensão da implementação, o projeto possui uma documentação visual com três diagramas:
+
+- **Diagrama de atividades:** fluxo de execução do algoritmo A*.
+- **Diagrama de sequência:** interação entre as funções e os módulos.
+- **Diagrama de pacotes:** organização dos arquivos e suas dependências.
+
+[Consultar documentação dos diagramas](documentacao/diagramas.md).
+
 ## 🔬 Testes e desafios implementados
 
 Além da busca principal, o programa contempla:
